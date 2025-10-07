@@ -1,0 +1,75 @@
+/* Menggunakan font Poppins yang sudah kita impor */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f9f9f9; /* Warna latar belakang yang lembut */
+    color: #333;
+}
+
+/* Styling untuk judul di atas galeri */
+.header-section h1 {
+    font-weight: 600;
+    color: #2E7D32; /* Hijau tua */
+}
+
+/* Ini adalah styling utama untuk setiap kartu tanaman */
+.plant-card {
+    border: none; /* Menghilangkan border standar */
+    border-radius: 15px; /* Membuat sudut lebih melengkung */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08); /* Memberi bayangan halus */
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Animasi saat disentuh mouse */
+    overflow: hidden; /* Memastikan gambar tetap di dalam sudut melengkung */
+}
+
+/* Efek saat mouse diarahkan ke kartu */
+.plant-card:hover {
+    transform: translateY(-10px); /* Kartu akan sedikit terangkat */
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12); /* Bayangan menjadi lebih jelas */
+}
+
+.plant-card .card-img-top {
+    height: 200px;
+    object-fit: cover; /* Membuat gambar selalu pas tanpa distorsi */
+}
+
+.plant-card .card-body {
+    padding: 25px;
+}
+
+.plant-card .card-title {
+    font-weight: 600;
+    color: #1B5E20; /* Hijau lebih pekat untuk judul */
+}
+
+.plant-card .card-text {
+    font-weight: 300;
+    font-size: 0.9rem;
+    color: #555;
+}
+
+/* Styling untuk tombol "Lihat Detail" */
+.plant-btn {
+    background-color: #4CAF50; /* Warna hijau segar */
+    border: none;
+    border-radius: 50px; /* Membuat tombol berbentuk kapsul */
+    padding: 8px 25px;
+    font-weight: 400;
+    transition: background-color 0.3s ease;
+}
+
+.plant-btn:hover {
+    background-color: #388E3C; /* Warna hijau menjadi sedikit lebih gelap */
+}
+
+.navbar-brand {
+    font-weight: 600;
+    color: #2E7D32 !important;
+}
+
+/* Styling untuk dropdown menu di navbar */
+.navbar .dropdown-menu {
+    margin-top: 0.5rem; /* Memberi sedikit jarak dari navbar */
+}
+
+.dropdown-item small {
+    font-size: 0.8rem; /* Mengecilkan tulisan "Role: User" */
+}
