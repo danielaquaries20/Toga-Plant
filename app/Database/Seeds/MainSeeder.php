@@ -13,18 +13,20 @@ class MainSeeder extends Seeder
         $users = [
             [
                 'nama' => 'Admin Toga',
+                'username' => 'admin',
                 'alamat' => 'Kantor Pusat',
                 'password' => password_hash('admin123', PASSWORD_DEFAULT),
                 'role' => 'admin',
             ],
             [
                 'nama' => 'Budi Santoso',
+                'username' => 'budi',
                 'alamat' => 'Jl. Mawar No. 10',
                 'password' => password_hash('user123', PASSWORD_DEFAULT),
                 'role' => 'user',
             ],
         ];
-        $this->db->table('user')->insertBatch($users);
+        $this->db->table('users')->insertBatch($users);
         echo "Users seeded.\n";
 
         // Data untuk tabel Postingan

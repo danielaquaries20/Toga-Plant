@@ -34,7 +34,7 @@ class CreateVideoTable extends Migration
             ],
         ]);
         $this->forge->addKey('id', true);
-        $this->forge->addForeignKey('id_uploader', 'user', 'id', 'CASCADE', 'CASCADE');
+        $this->forge->addForeignKey('id_uploader', 'users', 'id', 'CASCADE', 'CASCADE');
         $this->forge->createTable('video');
     }
 

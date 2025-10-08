@@ -47,7 +47,7 @@ class CreatePostinganTable extends Migration
             ],
         ]);
         $this->forge->addKey('id', true);
-        $this->forge->addForeignKey('id_penulis', 'user', 'id', 'CASCADE', 'CASCADE');
+        $this->forge->addForeignKey('id_penulis', 'users', 'id', 'CASCADE', 'CASCADE');
         $this->forge->createTable('postingan');
     }
 

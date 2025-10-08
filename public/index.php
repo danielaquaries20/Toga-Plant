@@ -2,6 +2,8 @@
 
 use CodeIgniter\Boot;
 use Config\Paths;
+define('PROTECT', true);
+
 
 /*
  *---------------------------------------------------------------
