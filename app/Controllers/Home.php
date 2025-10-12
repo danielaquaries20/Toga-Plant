@@ -21,28 +21,51 @@ class Home extends BaseController
     {
         return view('auth/login.php');
     }
-    public function auth()  
+    public function auth()
     {
+        // Mengambil data 'username' dan 'password' dari form
         $username = $this->request->getPost('username');
         $password = $this->request->getPost('password');
-        $user = $this->userModel->login($username, $password);
-        if($user){
-            session()->set('user_id', $user['id']);
-            session()->set('isLoggedIn', true);
-            return redirect()->to(base_url('dashboard')); // Ganti dengan URL halaman dashboard Anda
-        }else{
-            session()->set('is_logged_in', false);
-            return view('auth/login.php');
+
+        // Minta UserModel untuk memeriksa kredensial di kolom 'username'
+        // --- INILAH PERUBAHANNYA ---
+        $user = $this->userModel->where('username', $username)->first();
+
+        // Verifikasi user dan password
+        if ($user && password_verify($password, $user['password'])) {
+            // Jika login berhasil, siapkan data sesi
+            $sessionData = [
+                'user_id' => $user['id'],
+                'nama' => $user['nama'], // Kita tetap simpan nama untuk ditampilkan
+                'username' => $user['username'],
+                'role' => $user['role'],
+                'isLoggedIn' => true,
+            ];
+            session()->set($sessionData);
+
+            // Logika pemeriksaan role
+            if ($user['role'] === 'admin') {
+                return redirect()->to(base_url('admin/dashboard'));
+            } else {
+                return redirect()->to(base_url('dashboard'));
+            }
+        } else {
+            // Jika login gagal
+            session()->setFlashdata('error', 'Username atau password salah.');
+            return redirect()->back()->withInput();
         }
     }
+
     public function logout()
     {
-        session()->destroy();
-        return view('auth/login.php');
+        session()->destroy(); // Menghapus semua data sesi
+        return redirect()->to('/'); // Arahkan kembali ke halaman login
     }
+
+
     public function register()
     {
-        if($this->request->getMethod() == 'POST'){
+        if ($this->request->getMethod() == 'POST') {
             $rules = [
                 'nama' => [
                     'rules' => 'required',
@@ -77,8 +100,8 @@ class Home extends BaseController
                         'matches' => 'Konfirmasi password tidak cocok dengan password.'
                     ]
                 ],
-                ];
-            if(!$this->validate($rules)){
+            ];
+            if (!$this->validate($rules)) {
                 dd($this->validator);
                 return view('auth/register.php', [
                     'validation' => $this->validator
@@ -93,9 +116,9 @@ class Home extends BaseController
                 'created_at' => date('Y-m-d H:i:s')
             ];
             $success = $this->userModel->save($data);
-            if($success){
+            if ($success) {
                 $this->session->setFlashdata('success', 'Registrasi berhasil, silakan login.');
-            }else{
+            } else {
                 $this->session->setFlashdata('error', 'Registrasi gagal, silakan coba lagi.');
             }
             return redirect()->to('login'); // Ganti dengan file login Anda view('auth/login.php');

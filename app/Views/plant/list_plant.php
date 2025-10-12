@@ -1,43 +1,36 @@
-<?= $this->include('templates/header') ?>
+<?= $this->extend('templates/dashboard_layout') ?>
 
-<div class="container my-5">
-    <div class="header-section text-center">
-        <h1>Galeri Tanaman Toga</h1>
-        <p class="lead">Jelajahi berbagai macam tanaman obat keluarga yang bermanfaat di sekitar kita.</p>
+<?= $this->section('content') ?>
+
+<div class="container-fluid">
+    <div class="page-header mb-4">
+        <h1 class="page-title">Galeri Tanaman Toga</h1>
+        <p class="page-subtitle">Jelajahi berbagai macam tanaman obat keluarga yang bermanfaat di sekitar kita.</p>
     </div>
 
-    <!-- <div class="row g-4 mt-4">
-        <div class="col-md-6 col-lg-4">
-            <div class="card plant-card">
-                <img src="https://via.placeholder.com/400x300.png/A9D8B8/333333?text=Kunyit" class="card-img-top" alt="Tanaman Kunyit">
-                <div class="card-body">
-                    <h5 class="card-title">Kunyit (Curcuma longa)</h5>
-                    <p class="card-text">Rempah serbaguna yang terkenal dengan khasiat anti-inflamasi dan antioksidannya.</p>
-                    <a href="<?= base_url('detail-plant/kunyit') ?>" class="btn btn-primary plant-btn">Lihat Detail</a>
-                </div>
-            </div>
-        </div>
-    </div> -->
-
-    <div class="row g-4 mt-4">
+    <div class="row g-4">
 
         <?php foreach ($semua_tanaman as $tanaman): ?>
-            <div class="col-md-6 col-lg-4">
-                <div class="card plant-card">
-                    <img src="<?= $tanaman['gambar'] ? base_url('uploads/' . $tanaman['gambar']) : 'https://via.placeholder.com/400x300.png/A9D8B8/333333?text=' . esc($tanaman['nama_tanaman']) ?>"
-                        class="card-img-top" alt="<?= esc($tanaman['nama_tanaman']) ?>">
-                    <div class="card-body">
-                        <h5 class="card-title"><?= esc($tanaman['nama_tanaman']) ?></h5>
-                        <p class="card-text"><?= esc(word_limiter($tanaman['konten'], 15)) ?></p>
-                        <a href="<?= base_url('detail-plant/' . $tanaman['id']) ?>" class="btn btn-primary plant-btn">Lihat
-                            Detail</a>
+
+            <div class="col-sm-6 col-lg-4 col-xl-3 d-flex">
+                <a href="<?= base_url('dashboard/tanaman/' . $tanaman['id']) ?>" class="card-link h-100">
+                    <div class="card plant-card w-100">
+                        <div class="card-image-wrapper">
+                            <img src="<?= $tanaman['gambar'] ? base_url('uploads/' . $tanaman['gambar']) : 'https://via.placeholder.com/400x300.png/A9D8B8/333333?text=' . esc($tanaman['nama_tanaman']) ?>"
+                                class="card-img-top" alt="<?= esc($tanaman['nama_tanaman']) ?>">
+                        </div>
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title"><?= esc($tanaman['nama_tanaman']) ?></h5>
+                            <p class="card-text">
+                                <?= esc(word_limiter($tanaman['konten'], 15)) ?>
+                            </p>
+                        </div>
                     </div>
-                </div>
+                </a>
             </div>
+
         <?php endforeach; ?>
-
     </div>
-
 </div>
 
-<?= $this->include('templates/footer') ?>
+<?= $this->endSection() ?>

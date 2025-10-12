@@ -46,7 +46,7 @@
                 </ul>
             </div>
 
-            <a href="<?= base_url('list-plant') ?>" class="btn btn-outline-success mt-4">Kembali ke Daftar</a>
+            <a href="<?= base_url('dashboard/tanaman') ?>" class="btn btn-outline-success mt-4">Kembali ke Daftar</a>
         </div>
     </div>
 </div>

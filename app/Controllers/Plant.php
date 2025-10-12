@@ -5,6 +5,22 @@ use App\Models\TanamanModel;
 
 class Plant extends BaseController
 {
+
+    // Method ini dipanggil oleh rute /dashboard/tanaman
+    public function index()
+    {
+        helper('text');
+        $tanamanModel = new TanamanModel();
+        
+        $data = [
+            'semua_tanaman' => $tanamanModel->getTanamanWithPostingan()
+        ];
+        
+        // Cukup panggil view kontennya, layout akan otomatis terpasang
+        return view('plant/list_plant', $data);
+    }
+
+
     public function listPlant(): string
     {
 
