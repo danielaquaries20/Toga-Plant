@@ -120,19 +120,43 @@
             flex-shrink: 0;
         }
 
+
         /* Main Feed */
+        /* .main-feed {
+            margin-top: 80px;
+            margin-left: 400px;
+            padding: 20px 30px;
+            width: calc(100% - 400px);
+            transition: margin-left 0.3s ease;
+        } */
+
+        /* .main-feed {
+            margin-top: 60px;
+            margin-left: 400px;
+            padding: 30px;
+            width: calc(100% - 400px);
+            transition: margin-left 0.3s ease;
+        } */
+
         .main-feed {
             margin-top: 80px;
-            margin-left: 380px;
+            margin-left: 400px;
             padding: 20px 30px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 20px;
-            max-width: calc(100vw - 400px);
-            /* sesuaikan lebar layar & sidebar */
+            width: calc(100% - 400px);
             transition: margin-left 0.3s ease;
         }
+
+        /* .main-feed .container-fluid .row {
+            display: flex;
+            flex-wrap: wrap;
+        } */
+
+        /* .main-feed .container-fluid {
+            width: 100%;
+            max-width: none;
+        } */
+
+
 
         .post {
             background: white;
@@ -140,7 +164,7 @@
             border: 1px solid #dbdbdb;
             box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
             width: 100%;
-            max-width: 780px;
+            /* max-width: 780px; */
             overflow: hidden;
         }
 
@@ -189,6 +213,7 @@
             display: flex;
             gap: 10px;
         }
+
 
         .action-btn {
             background: none;
@@ -272,6 +297,7 @@
 
         /* Desain Kartu Tanaman yang Diperbarui */
         .plant-card {
+            margin-bottom: 1.5rem;
             border: 1px solid #e0e0e0;
             border-radius: 18px;
             /* Sudut lebih melengkung */
@@ -287,16 +313,17 @@
             border-color: #4CAF50;
         }
 
-        /* Wrapper untuk gambar agar memiliki efek zoom */
         .card-image-wrapper {
             overflow: hidden;
             height: 200px;
+            position: relative;
         }
 
         .plant-card .card-img-top {
-            transition: transform 0.4s ease;
+            width: 100%;
             height: 100%;
             object-fit: cover;
+            transition: transform 0.4s ease;
         }
 
         .plant-card:hover .card-img-top {
@@ -357,6 +384,7 @@
             color: inherit;
             /* Pastikan warna teks tidak berubah saat di-hover */
         }
+
     </style>
 </head>
 
@@ -394,8 +422,8 @@
                 <span>Beranda</span>
             </li>
 
-            <li class="<?= (strpos($current_uri, 'dashboard/tanaman') !== false) ? 'active' : '' ?>"
-                onclick="window.location.href='<?= base_url('dashboard/tanaman') ?>'">
+            <li class="<?= (strpos($current_uri, 'dashboard/plants') !== false) ? 'active' : '' ?>"
+                onclick="window.location.href='<?= base_url('dashboard/plants') ?>'">
                 <svg class="sidebar-icon" viewBox="0 0 24 24">
                     <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5-10-5-10 5z" fill="none" stroke="currentColor"
                         stroke-width="2" />

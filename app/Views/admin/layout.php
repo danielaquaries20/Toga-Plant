@@ -61,6 +61,33 @@
         </div>
 
     </div>
+
+    <script>
+        // Fungsi untuk menampilkan preview gambar yang dipilih
+        function previewImage() {
+            // Ambil elemen input file
+            const gambarInput = document.querySelector('#gambar');
+            // Ambil elemen img untuk preview
+            const imagePreview = document.querySelector('#image-preview');
+
+            // Pastikan ada file yang dipilih
+            if (gambarInput.files && gambarInput.files[0]) {
+                // Buat objek FileReader
+                const reader = new FileReader();
+
+                // Saat file selesai dibaca
+                reader.onload = function (e) {
+                    // Tampilkan gambar di elemen preview
+                    imagePreview.src = e.target.result;
+                    // Buat elemen preview terlihat
+                    imagePreview.style.display = 'block';
+                }
+
+                // Baca file sebagai Data URL
+                reader.readAsDataURL(gambarInput.files[0]);
+            }
+        }
+    </script>
 </body>
 
 </html>

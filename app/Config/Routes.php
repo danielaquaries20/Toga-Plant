@@ -18,8 +18,11 @@ $routes->get('/logout', 'Home::logout');
 
 $routes->group('dashboard', ['filter' => 'auth'], function ($routes) {
     $routes->get('/', 'PostController::index');
-    $routes->get('tanaman', 'Plant::index');
-    $routes->get('tanaman/(:segment)', 'Plant::detail/$1');
+    // Rute untuk List Tanaman dan Detail Tanaman di sisi User
+    $routes->get('plants', 'Plant::index');
+    $routes->get('plants/(:segment)', 'Plant::detail/$1');
+    // $routes->get('tanaman', 'Plant::index');
+    // $routes->get('tanaman/(:segment)', 'Plant::detail/$1');
     // TAMBAHKAN RUTE-RUTE BARU INI
     $routes->get('search', 'DashboardController::search');
     $routes->get('favorite', 'DashboardController::favorite');
@@ -41,11 +44,11 @@ $routes->group('admin', ['filter' => 'auth'], function ($routes) {
     $routes->get('plants/create', 'Admin\DashboardController::createPlant'); // Menampilkan form
     $routes->post('plants/store', 'Admin\DashboardController::storePlant'); // Menyimpan data
 
-     // TAMBAHKAN DUA RUTE INI
+    // TAMBAHKAN DUA RUTE INI
     $routes->get('plants/edit/(:num)', 'Admin\DashboardController::editPlant/$1'); // Menampilkan form edit
     $routes->post('plants/update/(:num)', 'Admin\DashboardController::updatePlant/$1'); // Memproses update
 
-     // TAMBAHKAN RUTE INI
+    // TAMBAHKAN RUTE INI
     $routes->post('plants/delete/(:num)', 'Admin\DashboardController::deletePlant/$1');
 
 

@@ -1,34 +1,44 @@
 /* Menggunakan font Poppins yang sudah kita impor */
 body {
     font-family: 'Poppins', sans-serif;
-    background-color: #f9f9f9; /* Warna latar belakang yang lembut */
+    background-color: #f9f9f9;
+    /* Warna latar belakang yang lembut */
     color: #333;
 }
 
 /* Styling untuk judul di atas galeri */
 .header-section h1 {
     font-weight: 600;
-    color: #2E7D32; /* Hijau tua */
+    color: #2E7D32;
+    /* Hijau tua */
 }
 
 /* Ini adalah styling utama untuk setiap kartu tanaman */
 .plant-card {
-    border: none; /* Menghilangkan border standar */
-    border-radius: 15px; /* Membuat sudut lebih melengkung */
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08); /* Memberi bayangan halus */
-    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Animasi saat disentuh mouse */
-    overflow: hidden; /* Memastikan gambar tetap di dalam sudut melengkung */
+    border: none;
+    /* Menghilangkan border standar */
+    border-radius: 15px;
+    /* Membuat sudut lebih melengkung */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    /* Memberi bayangan halus */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    /* Animasi saat disentuh mouse */
+    overflow: hidden;
+    /* Memastikan gambar tetap di dalam sudut melengkung */
 }
 
 /* Efek saat mouse diarahkan ke kartu */
 .plant-card:hover {
-    transform: translateY(-10px); /* Kartu akan sedikit terangkat */
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12); /* Bayangan menjadi lebih jelas */
+    transform: translateY(-10px);
+    /* Kartu akan sedikit terangkat */
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+    /* Bayangan menjadi lebih jelas */
 }
 
 .plant-card .card-img-top {
     height: 200px;
-    object-fit: cover; /* Membuat gambar selalu pas tanpa distorsi */
+    object-fit: cover;
+    /* Membuat gambar selalu pas tanpa distorsi */
 }
 
 .plant-card .card-body {
@@ -37,7 +47,8 @@ body {
 
 .plant-card .card-title {
     font-weight: 600;
-    color: #1B5E20; /* Hijau lebih pekat untuk judul */
+    color: #1B5E20;
+    /* Hijau lebih pekat untuk judul */
 }
 
 .plant-card .card-text {
@@ -48,16 +59,19 @@ body {
 
 /* Styling untuk tombol "Lihat Detail" */
 .plant-btn {
-    background-color: #4CAF50; /* Warna hijau segar */
+    background-color: #4CAF50;
+    /* Warna hijau segar */
     border: none;
-    border-radius: 50px; /* Membuat tombol berbentuk kapsul */
+    border-radius: 50px;
+    /* Membuat tombol berbentuk kapsul */
     padding: 8px 25px;
     font-weight: 400;
     transition: background-color 0.3s ease;
 }
 
 .plant-btn:hover {
-    background-color: #388E3C; /* Warna hijau menjadi sedikit lebih gelap */
+    background-color: #388E3C;
+    /* Warna hijau menjadi sedikit lebih gelap */
 }
 
 .navbar-brand {
@@ -67,9 +81,51 @@ body {
 
 /* Styling untuk dropdown menu di navbar */
 .navbar .dropdown-menu {
-    margin-top: 0.5rem; /* Memberi sedikit jarak dari navbar */
+    margin-top: 0.5rem;
+    /* Memberi sedikit jarak dari navbar */
 }
 
 .dropdown-item small {
-    font-size: 0.8rem; /* Mengecilkan tulisan "Role: User" */
+    font-size: 0.8rem;
+    /* Mengecilkan tulisan "Role: User" */
+}
+
+.plant-detail-content {
+    line-height: 1.7;
+    /* Memberi ruang napas antar baris teks */
+}
+
+/* 1. Perintah untuk "mengapungkan" gambar ke kiri */
+.plant-detail-image {
+    float: left;
+    max-width: 40%;
+    /* Batasi lebar gambar (misalnya 40% dari wadah) */
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+
+    /* 2. Beri jarak agar teks tidak menempel */
+    margin-right: 2rem;
+    /* Jarak kanan */
+    margin-bottom: 1rem;
+    /* Jarak bawah */
+}
+
+/* 3. "Clearfix" untuk memastikan elemen setelahnya tidak terpengaruh oleh float */
+.plant-detail-content::after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+/* Aturan untuk layar kecil (HP) agar gambar tidak mengapung */
+@media (max-width: 767px) {
+    .plant-detail-image {
+        float: none;
+        /* Hentikan efek apung */
+        max-width: 100%;
+        /* Buat gambar mengisi lebar penuh */
+        margin-right: 0;
+        margin-bottom: 1.5rem;
+    }
 }

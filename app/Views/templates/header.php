@@ -13,7 +13,7 @@
 </head>
 <body>
 
-<nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm">
+<!-- <nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm">
     <div class="container">
         <a class="navbar-brand" href="<?= base_url('') ?>">
             🌿 **Toga Plant**
@@ -39,4 +39,4 @@
             </ul>
         </div>
         </div>
-</nav>
+</nav> -->
