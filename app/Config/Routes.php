@@ -36,23 +36,30 @@ $routes->group('dashboard', ['filter' => 'auth'], function ($routes) {
 // $routes->get('/detail-plant/(:segment)', 'Plant::detail/$1');
 
 
-$routes->group('admin', ['filter' => 'auth'], function ($routes) {
-    $routes->get('dashboard', 'Admin\DashboardController::index');
+$routes->group('admin', ['filter' => 'auth', 'namespace' => 'App\Controllers\Admin'], function ($routes) {
+    $routes->get('dashboard', 'DashboardController::index');
 
-    $routes->get('plants', 'Admin\DashboardController::managePlants');
+    $routes->group('plants', function($routes) {
+        $routes->get('/', 'AdminPlantController::managePlants');
 
-    $routes->get('plants/create', 'Admin\DashboardController::createPlant'); // Menampilkan form
-    $routes->post('plants/store', 'Admin\DashboardController::storePlant'); // Menyimpan data
+        $routes->get('create', 'AdminPlantController::createPlant');   // Tampilkan form create
+        $routes->post('store', 'AdminPlantController::storePlant');     // Simpan data baru
 
-    // TAMBAHKAN DUA RUTE INI
-    $routes->get('plants/edit/(:num)', 'Admin\DashboardController::editPlant/$1'); // Menampilkan form edit
-    $routes->post('plants/update/(:num)', 'Admin\DashboardController::updatePlant/$1'); // Memproses update
+        $routes->get('edit/(:num)', 'AdminPlantController::editPlant/$1'); // Tampilkan form edit
+        $routes->post('update/(:num)', 'AdminPlantController::updatePlant/$1'); // Proses update
 
-    // TAMBAHKAN RUTE INI
-    $routes->post('plants/delete/(:num)', 'Admin\DashboardController::deletePlant/$1');
+        $routes->post('delete/(:num)', 'AdminPlantController::deletePlant/$1'); // Hapus data
+    });
+    $routes->group('contribute', function($routes) {
+        $routes->get('/', 'AdminContributeController::manageContributes');
+        $routes->get('create', 'AdminContributeController::createContribute');
+        $routes->post('store', 'AdminContributeController::storeContribute');
+        $routes->get('edit/(:num)', 'AdminContributeController::editContribute/$1');
+        $routes->post('update/(:num)', 'AdminContributeController::updateContribute/$1');
+        $routes->post('delete/(:num)', 'AdminContributeController::deleteContribute/$1');
+    });
 
-
-    $routes->get('users', 'Admin\DashboardController::manageUsers');
+    $routes->get('users', 'DashboardController::manageUsers');
 
 
 

@@ -1,4 +1,4 @@
-<?= $this->extend('admin/layout') ?>
+<?= $this->extend('admin/template/layout') ?>
 
 <?= $this->section('content') ?>
 

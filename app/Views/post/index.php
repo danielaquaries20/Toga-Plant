@@ -1,4 +1,4 @@
-<?= $this->extend('templates/dashboard_layout') ?>
+<?= $this->extend('dashboard/templates/dashboard_layout') ?>
 
 <?= $this->section('content') ?>
 

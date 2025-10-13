@@ -19,6 +19,7 @@ class CreateKontribusiTable extends Migration
                 'type'       => 'INT',
                 'constraint' => 11,
                 'unsigned'   => true,
+                'null'       => true,
             ],
             'nama_kontributor' => [
                 'type'       => 'VARCHAR',
@@ -46,7 +47,7 @@ class CreateKontribusiTable extends Migration
             ],
         ]);
         $this->forge->addKey('id', true);
-        $this->forge->addForeignKey('id_tanaman', 'tanaman', 'id', 'CASCADE', 'CASCADE');
+        $this->forge->addForeignKey('id_tanaman', 'tanaman', 'id', 'SET NULL', 'SET NULL');
         $this->forge->createTable('kontribusi');
     }
 

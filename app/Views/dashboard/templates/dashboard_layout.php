@@ -119,25 +119,6 @@
             fill: #4CAF50;
             flex-shrink: 0;
         }
-
-
-        /* Main Feed */
-        /* .main-feed {
-            margin-top: 80px;
-            margin-left: 400px;
-            padding: 20px 30px;
-            width: calc(100% - 400px);
-            transition: margin-left 0.3s ease;
-        } */
-
-        /* .main-feed {
-            margin-top: 60px;
-            margin-left: 400px;
-            padding: 30px;
-            width: calc(100% - 400px);
-            transition: margin-left 0.3s ease;
-        } */
-
         .main-feed {
             margin-top: 80px;
             margin-left: 400px;
@@ -145,18 +126,6 @@
             width: calc(100% - 400px);
             transition: margin-left 0.3s ease;
         }
-
-        /* .main-feed .container-fluid .row {
-            display: flex;
-            flex-wrap: wrap;
-        } */
-
-        /* .main-feed .container-fluid {
-            width: 100%;
-            max-width: none;
-        } */
-
-
 
         .post {
             background: white;
@@ -549,16 +518,6 @@
         function toggleSidebar() {
             sidebar.classList.toggle('hidden');
         }
-
-        // function setActive(el) {
-        //     document.querySelectorAll('.sidebar li').forEach(li => li.classList.remove('active'));
-        //     el.classList.add('active');
-        // }
-
-        // const sidebar = document.getElementById('sidebar');
-        // function toggleSidebar() {
-        //     sidebar.classList.toggle('hidden');
-        // }
 
         // Fungsi untuk konfirmasi logout
         function konfirmasiLogout(event) {
